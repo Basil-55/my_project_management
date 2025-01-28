@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_tree" model="ir.ui.view">
+        <field name="name">my.project.tree</field>
+        <field name="model">my.project</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="task_count" widget="integer"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="manager_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_project_form" model="ir.ui.view">
+        <field name="name">my.project.form</field>
+        <field name="model">my.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_view_tasks" string="View Tasks" type="object" class="btn-primary"/>
+                    <button name="action_duplicate_project" string="Duplicate Project" type="object" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Project Name..."/></h1>
+                        <group>
+                            <field name="code" placeholder="PROJ-001"/>
+                        </group>
+                    </div>
+                    <group>
+                        <group string="Project Details">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="manager_id"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="task_count" widget="statinfo"/>
+                            <field name="completed_task_count" widget="statinfo"/>
+                            <field name="overdue_task_count" widget="statinfo"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" widget="html"/>
+                    </group>
+                    <notebook>
+                        <page string="Tasks">
+                            <field name="task_ids" mode="tree,form">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="stage_id"/>
+                                    <field name="deadline"/>
+                                    <field name="user_ids" widget="many2many_tags"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="stage_id"/>
+                                        <field name="deadline"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_search" model="ir.ui.view">
+        <field name="name">my.project.search</field>
+        <field name="model">my.project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="manager_id"/>
+                <separator/>
+                <filter name="group_manager" string="By Manager" context="{'group_by':'manager_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

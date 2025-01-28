@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">my.project</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_task" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">my.task</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_team" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="res_model">my.team</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_task_stage" model="ir.actions.act_window">
+        <field name="name">Task Stages</field>
+        <field name="res_model">my.task.stage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_task_tag" model="ir.actions.act_window">
+        <field name="name">Task Tags</field>
+        <field name="res_model">my.task.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_project_root" name="Project Management" sequence="10"/>
+    <menuitem id="menu_project" name="Projects" parent="menu_project_root" action="action_project" sequence="10"/>
+    <menuitem id="menu_task" name="Tasks" parent="menu_project_root" action="action_task" sequence="20"/>
+    <menuitem id="menu_team" name="Teams" parent="menu_project_root" action="action_team" sequence="30"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_project_root" sequence="100"/>
+    <menuitem id="menu_task_stage" name="Task Stages" parent="menu_configuration" action="action_task_stage" sequence="10"/>
+    <menuitem id="menu_task_tag" name="Task Tags" parent="menu_configuration" action="action_task_tag" sequence="20"/>
+</odoo>
+

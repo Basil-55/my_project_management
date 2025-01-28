@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_my_project,my.project,model_my_project,base.group_user,1,1,1,1
+access_my_task,my.task,model_my_task,base.group_user,1,1,1,1
+access_my_team,my.team,model_my_team,base.group_user,1,1,1,1
+access_my_task_stage,my.task.stage,model_my_task_stage,base.group_user,1,1,1,1
+access_my_task_tag,my.task.tag,model_my_task_tag,base.group_user,1,1,1,1

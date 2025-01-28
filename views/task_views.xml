@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_tree" model="ir.ui.view">
+        <field name="name">my.task.tree</field>
+        <field name="model">my.task</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="stage_id"/>
+                <field name="deadline"/>
+                <field name="user_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_task_form" model="ir.ui.view">
+        <field name="name">my.task.form</field>
+        <field name="model">my.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_done" string="Mark Done" type="object" class="tn-primary"/>
+                    <button name="action_mark_in_progress" string="Start Progress" type="object" class="btn-secondary"/>
+                    <button name="action_assign_to_me" string="Assign to Me" type="object" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Task Name…"/></h1>
+                    </div>
+                    <group>
+                        <group string="Task Details">
+                            <field name="project_id"/>
+                            <field name="stage_id"/>
+                            <field name="deadline"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Assignment">
+                            <field name="user_ids" widget="many2many_tags"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" widget="html"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_task_search" model="ir.ui.view">
+        <field name="name">my.task.search</field>
+        <field name="model">my.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <filter name="my_tasks" string="My Tasks" domain="[('user_ids','in',[uid])]"/>
+            </search>
+        </field>
+    </record>
+</odoo>
